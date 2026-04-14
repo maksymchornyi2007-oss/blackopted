@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BLACKOPT | Wholesale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <div id="age-verification" class="modal" style="display: flex;">
+        <div class="modal-content text-center">
+            <h2 class="title-strict">AGE VERIFICATION</h2>
+            <p style="font-size: 13px; margin-top: 10px; color:#aaa;">Вам виповнилося 18 років?</p>
+            <div class="flex-gap mt-30">
+                <button class="btn-primary full-width" onclick="verifyAge(true)">ТАК</button>
+                <button class="btn-outline full-width" onclick="verifyAge(false)">НІ</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="logo">BLACKOPT.</div>
+            <div class="header-btns">
+                <button class="icon-btn-header" onclick="openWishlist()">
+                    <span class="btn-txt">WISH</span> <span id="wish-count" class="badge-mini">0</span>
+                </button>
+                <button class="btn-primary-header" onclick="openCart()">
+                    <span class="btn-txt">CART</span> <span id="cart-count" class="badge-mini">0</span>
+                </button>
+            </div>
+        </div>
+        <div class="header-search">
+            <input type="text" id="search-input" placeholder="Пошук смаку..." oninput="applyFilters()">
+            <select id="sort-select" onchange="applyFilters()">
+                <option value="default">Сортування</option>
+                <option value="cheap">₴ ↓</option>
+                <option value="expensive">₴ ↑</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <div id="filters">
+            <button class="filter-btn active" onclick="filterItems('all', this)">ALL</button>
+            <button class="filter-btn" onclick="filterItems('30ml', this)">30 ML</button>
+            <button class="filter-btn" onclick="filterItems('10ml', this)">10 ML</button>
+        </div>
+        <div id="products-container" class="products-grid"></div>
+    </main>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="title-strict">ORDER</h2>
+                <span class="close-btn" onclick="closeCart()">×</span>
+            </div>
+            <div id="cart-items"></div>
+            <div class="total-section">
+                <span>TOTAL:</span>
+                <span id="cart-total" class="price-large">0 ₴</span>
+            </div>
+            <button id="checkout-btn" class="btn-primary full-width mt-30" onclick="showForm()">ПРОДОВЖИТИ</button>
+
+            <div id="checkout-form" style="display:none;" class="mt-30">
+                <p style="color: #888; font-size: 11px; margin-bottom: 15px; border-left: 2px solid #fff; padding-left: 10px;">
+                    💡 Дані для доставки Новою Поштою уточнимо в Telegram.
+                </p>
+                <input type="text" id="u-name" placeholder="ПІБ отримувача" required>
+                <input type="tel" id="u-phone" value="+380" maxlength="13" required>
+                <input type="text" id="u-telegram" placeholder="Нік у Telegram (@)" required>
+                
+                <select id="u-payment" class="form-select mt-30">
+                    <option value="">Спосіб оплати</option>
+                    <option value="Накладений (100 грн передплата)">Передплата 100₴ + накладний</option>
+                    <option value="За реквізитами">Повна оплата за реквізитами</option>
+                </select>
+                
+                <button class="btn-primary full-width mt-30" onclick="submitOrder()">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content text-center">
+            <h2 class="title-strict mb-20">CONFIRM</h2>
+            <p style="color: #888; font-size: 13px;">Відправити замовлення менеджеру?</p>
+            <div id="confirm-details" style="margin: 20px 0; color: #fff; font-weight: 800; font-size: 22px;"></div>
+            <div class="flex-gap">
+                <button class="btn-primary full-width" onclick="sendOrderFinal()">ВІДПРАВИТИ</button>
+                <button class="btn-outline full-width" onclick="closeConfirm()">СКАСУВАТИ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="thanks-modal" class="modal">
+        <div class="modal-content text-center">
+            <div style="font-size: 40px; margin-bottom: 15px;">🖤</div>
+            <h2 class="title-strict mb-20">ACCEPTED</h2>
+            <p style="color: #ccc; font-size: 13px; line-height: 1.5;">Замовлення прийнято! Менеджер напише вам у Telegram найближчим часом.</p>
+            <button class="btn-outline full-width mt-30" onclick="closeThanks()">ЗАКРИТИ</button>
+        </div>
+    </div>
+
+    <div id="wish-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="title-strict">WISHLIST</h2>
+                <span class="close-btn" onclick="closeWishlist()">×</span>
+            </div>
+            <div id="wish-items"></div>
+        </div>
+    </div>
+
+    <div id="desc-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="desc-title" class="title-strict" style="font-size: 14px;"></h2>
+                <span class="close-btn" onclick="closeDesc()">×</span>
+            </div>
+            <div id="desc-body" style="color: #888; line-height: 1.5; margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
